@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Data files (not needed in production)
+data/
+*.csv
+
+# Development files
+.git/
+.gitignore
+.vscode/
+.idea/
+*.ipynb
+*.md
+!README.md
+!README_HF.md
+
+# Logs and temp files
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# Development requirements
+requirements.txt
+notebooks/
+
+# Chrome extension (not needed in API container)
+chrome-extension/
+
+# Tests
+tests/
+test_*.py
+*_test.py

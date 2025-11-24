@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Sentiment Analyzer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1>💬 Sentiment Analyzer</h1>
+      <div class="controls">
+        <button id="darkModeToggle" class="icon-btn" title="Toggle Dark Mode">🌙</button>
+        <button id="settingsBtn" class="icon-btn" title="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Settings Panel -->
+    <div id="settingsPanel" class="settings-panel hidden">
+      <label>
+        API URL:
+        <input type="text" id="apiUrl" placeholder="http://localhost:8000" />
+      </label>
+      <button id="saveSettings" class="btn btn-primary">Save</button>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+      <!-- Status Bar -->
+      <div id="statusBar" class="status-bar">
+        <span id="statusText">Click "Analyze Comments" to start</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="action-buttons">
+        <button id="analyzeBtn" class="btn btn-primary">
+          📊 Analyze Comments
+        </button>
+        <button id="exportBtn" class="btn btn-secondary" disabled>
+          📋 Copy Results
+        </button>
+      </div>
+
+      <!-- Loading Spinner -->
+      <div id="loadingSpinner" class="loading-spinner hidden">
+        <div class="spinner"></div>
+        <p>Analyzing comments...</p>
+      </div>
+
+      <!-- Statistics Panel -->
+      <div id="statsPanel" class="stats-panel hidden">
+        <h2>📈 Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card positive">
+            <div class="stat-icon">😊</div>
+            <div class="stat-value" id="positiveCount">0</div>
+            <div class="stat-label">Positive</div>
+            <div class="stat-percentage" id="positivePercent">0%</div>
+          </div>
+          <div class="stat-card neutral">
+            <div class="stat-icon">😐</div>
+            <div class="stat-value" id="neutralCount">0</div>
+            <div class="stat-label">Neutral</div>
+            <div class="stat-percentage" id="neutralPercent">0%</div>
+          </div>
+          <div class="stat-card negative">
+            <div class="stat-icon">😞</div>
+            <div class="stat-value" id="negativeCount">0</div>
+            <div class="stat-label">Negative</div>
+            <div class="stat-percentage" id="negativePercent">0%</div>
+          </div>
+        </div>
+        <div class="stats-extra">
+          <div class="stat-item">
+            <span class="stat-label">Total Comments:</span>
+            <span class="stat-value" id="totalComments">0</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Avg Confidence:</span>
+            <span class="stat-value" id="avgConfidence">0%</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">Processing Time:</span>
+            <span class="stat-value" id="processingTime">0ms</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div id="filterPanel" class="filter-panel hidden">
+        <h3>Filter by Sentiment:</h3>
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="positive">😊 Positive</button>
+          <button class="filter-btn" data-filter="neutral">😐 Neutral</button>
+          <button class="filter-btn" data-filter="negative">😞 Negative</button>
+        </div>
+      </div>
+
+      <!-- Comments List -->
+      <div id="commentsPanel" class="comments-panel hidden">
+        <h2>💬 Comments</h2>
+        <div id="commentsList" class="comments-list">
+          <!-- Comments will be inserted here -->
+        </div>
+      </div>
+
+      <!-- Error Panel -->
+      <div id="errorPanel" class="error-panel hidden">
+        <div class="error-icon">⚠️</div>
+        <div class="error-message" id="errorMessage"></div>
+        <button id="retryBtn" class="btn btn-primary">Retry</button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>YouTube Sentiment Analyzer v1.0</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

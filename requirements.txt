@@ -8,3 +8,9 @@ requests
 python-multipart
 jinja2
 python-dotenv
+
+# Testing
+pytest
+pytest-json-report
+matplotlib
+seaborn
